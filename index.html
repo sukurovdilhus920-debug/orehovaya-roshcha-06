@@ -165,13 +165,15 @@ header{padding-block:15px}.wood.crest{width:clamp(115px,13vw,185px)}
 @media(max-width:1200px){.logo .wood{width:45px}.logo .name{width:108px}}
 @media(max-width:620px){.logo .wood{width:10vw}.logo .name{width:26vw}.wood.crest{width:82px}}
 .logo .name{width:148px}.logo .wood{width:59px}@media(max-width:1200px){.logo .name{width:123px}.logo .wood{width:50px}}@media(max-width:620px){.logo .name{width:min(30vw,135px)}.logo .wood{width:min(12vw,54px)}}@media(max-width:355px){.logo .name{width:27vw}}
-#stage{background:#140e09 url("media/sauna.png") center center/cover no-repeat;isolation:isolate}
-#stage #bg{mix-blend-mode:screen;opacity:.72;object-position:center center}
-#stage:after{background:linear-gradient(90deg,#0d09067a,transparent 58%,#100a0690),linear-gradient(#0b0705ab,transparent 34%,#100a0626 68%,#0b0705cc)}
+
+#stage{background:#14231d url("media/pines.jpg") center/cover no-repeat}
+#stage #bg{object-position:center}
+#stage:after{background:linear-gradient(90deg,#08100ed1,#10181232 55%,#0a0f0d80),linear-gradient(#050c0cbf,transparent 38%,#080d0918 70%,#060805bf)}
 article{text-shadow:0 2px 9px #080501}
-@media(max-width:950px){#stage{background-position:22% center}#stage #bg{object-position:22% center}#stage:after{background:linear-gradient(90deg,#0c080597,#10090435),linear-gradient(#0b07058a,transparent 38%,#0a0704a8)}}
+@media(max-width:950px){#stage:after{background:linear-gradient(90deg,#080e0bc7,#0b100f45),linear-gradient(#0b100fa1,transparent 48%,#080c0a99)}}
 </style>
-<div id="stage"><video id="bg" autoplay muted playsinline loop src="media/steam.mp4" aria-hidden="true"></video></div>
+<!-- Background: Alex Moliski / Pexels https://www.pexels.com/video/aerial-view-of-misty-pine-forest-mountains-28903385/ -->
+<div id="stage"><video id="bg" autoplay muted playsinline loop poster="media/pines.jpg" src="media/pines.mp4" aria-hidden="true"></video></div>
 <header><a href="#home" class="logo"><span class="wood"><img src="walnut.png" alt=""></span><img class="name" src="name.svg" alt="Ореховая роща 06"></a>
 <nav id="nav"></nav><button class="solid" onclick="openBooking()">Забронировать</button><button class="menu" aria-label="Меню" onclick="nav.classList.toggle('open')">☰</button></header>
 <main id="pages"></main>
@@ -231,7 +233,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.menu'))nav.classLis
 let index=-1,current=1
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function updateMotion(){motion.textContent=bg.paused?'▶':'Ⅱ';motion.setAttribute('aria-label',bg.paused?'Включить видео и движение фото':'Приостановить фон')}
-bg.defaultPlaybackRate=bg.playbackRate=0.85;bg.onplay=bg.onpause=updateMotion
+bg.defaultPlaybackRate=bg.playbackRate=1;bg.onplay=bg.onpause=updateMotion
 if(reduced.matches){bg.autoplay=false;bg.pause()}
 motion.onclick=()=>bg.paused?bg.play():bg.pause()
 updateMotion()
