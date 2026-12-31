@@ -171,9 +171,13 @@ header{padding-block:15px}.wood.crest{width:clamp(115px,13vw,185px)}
 #stage:after{background:linear-gradient(90deg,#08100ed1,#10181232 55%,#0a0f0d80),linear-gradient(#050c0cbf,transparent 38%,#080d0918 70%,#060805bf)}
 article{text-shadow:0 2px 9px #080501}
 @media(max-width:950px){#stage:after{background:linear-gradient(90deg,#080e0bc7,#0b100f45),linear-gradient(#0b100fa1,transparent 48%,#080c0a99)}}
+
+@keyframes forestFlight{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.19) translateX(-3%)}}
+#stage #bg{animation:forestFlight 10s ease-in-out infinite alternate paused}
+#stage.playing #bg{animation-play-state:running}
 </style>
 <!-- Background: Alex Moliski / Pexels https://www.pexels.com/video/aerial-view-of-misty-pine-forest-mountains-28903385/ -->
-<div id="stage"><video id="bg" autoplay muted playsinline loop poster="media/pines.jpg" src="media/pines.mp4" aria-hidden="true"></video></div>
+<div id="stage"><video id="bg" autoplay muted playsinline loop poster="media/pines.jpg" preload="auto" aria-hidden="true"><source src="media/pines.mp4" type="video/mp4"><source src="media/pines.webm" type="video/webm"></video></div>
 <header><a href="#home" class="logo"><span class="wood"><img src="walnut.png" alt=""></span><img class="name" src="name.svg" alt="Ореховая роща 06"></a>
 <nav id="nav"></nav><button class="solid" onclick="openBooking()">Забронировать</button><button class="menu" aria-label="Меню" onclick="nav.classList.toggle('open')">☰</button></header>
 <main id="pages"></main>
@@ -232,10 +236,20 @@ nav.insertAdjacentHTML('beforeend','<button onclick="openGallery()">Галере
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))nav.classList.remove('open')})
 let index=-1,current=1
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-function updateMotion(){motion.textContent=bg.paused?'▶':'Ⅱ';motion.setAttribute('aria-label',bg.paused?'Включить видео и движение фото':'Приостановить фон')}
-bg.defaultPlaybackRate=bg.playbackRate=1;bg.onplay=bg.onpause=updateMotion
+function updateMotion(){document.getElementById("stage").classList.toggle("playing",!bg.paused);motion.textContent=bg.paused?'▶':'Ⅱ';motion.setAttribute('aria-label',bg.paused?'Включить видео и движение фото':'Приостановить фон')}
+bg.defaultPlaybackRate=bg.playbackRate=2;bg.onplay=bg.onpause=updateMotion
 if(reduced.matches){bg.autoplay=false;bg.pause()}
-motion.onclick=()=>bg.paused?bg.play():bg.pause()
+let manuallyPaused=reduced.matches
+function startBackground(){
+ if(manuallyPaused||document.hidden||viewer.open)return
+ bg.muted=true
+ bg.play().catch(updateMotion)
+}
+motion.onclick=()=>{manuallyPaused=!bg.paused;if(manuallyPaused)bg.pause();else startBackground()}
+document.addEventListener('visibilitychange',startBackground)
+window.addEventListener('pageshow',startBackground)
+document.addEventListener('pointerdown',e=>{if(bg.paused&&!e.target.closest('#motion'))startBackground()},{passive:true})
+reduced.addEventListener('change',()=>{manuallyPaused=reduced.matches;if(manuallyPaused)bg.pause();else startBackground()})
 updateMotion()
 const clips=document.querySelectorAll('.reel video')
 const visibleClips=new Set()
