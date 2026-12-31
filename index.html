@@ -172,9 +172,6 @@ header{padding-block:15px}.wood.crest{width:clamp(115px,13vw,185px)}
 article{text-shadow:0 2px 9px #080501}
 @media(max-width:950px){#stage:after{background:linear-gradient(90deg,#080e0bc7,#0b100f45),linear-gradient(#0b100fa1,transparent 48%,#080c0a99)}}
 
-@keyframes forestFlight{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.19) translateX(-3%)}}
-#stage #bg{animation:forestFlight 10s ease-in-out infinite alternate paused}
-#stage.playing #bg{animation-play-state:running}
 </style>
 <!-- Background: Alex Moliski / Pexels https://www.pexels.com/video/aerial-view-of-misty-pine-forest-mountains-28903385/ -->
 <div id="stage"><video id="bg" autoplay muted playsinline loop poster="media/pines.jpg" preload="auto" aria-hidden="true"><source src="media/pines.mp4" type="video/mp4"><source src="media/pines.webm" type="video/webm"></video></div>
@@ -236,8 +233,8 @@ nav.insertAdjacentHTML('beforeend','<button onclick="openGallery()">Галере
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))nav.classList.remove('open')})
 let index=-1,current=1
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-function updateMotion(){document.getElementById("stage").classList.toggle("playing",!bg.paused);motion.textContent=bg.paused?'▶':'Ⅱ';motion.setAttribute('aria-label',bg.paused?'Включить видео и движение фото':'Приостановить фон')}
-bg.defaultPlaybackRate=bg.playbackRate=2;bg.onplay=bg.onpause=updateMotion
+function updateMotion(){motion.textContent=bg.paused?'▶':'Ⅱ';motion.setAttribute('aria-label',bg.paused?'Включить видео и движение фото':'Приостановить фон')}
+bg.defaultPlaybackRate=bg.playbackRate=1;bg.onplay=bg.onpause=updateMotion
 if(reduced.matches){bg.autoplay=false;bg.pause()}
 let manuallyPaused=reduced.matches
 function startBackground(){
@@ -392,3 +389,4 @@ request.onsubmit=e=>{
 }
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);copy.textContent='Скопировано'}catch{msg.select();copy.textContent=document.execCommand('copy')?'Скопировано':'Выделите и скопируйте текст'}}
 </script></html>
+
