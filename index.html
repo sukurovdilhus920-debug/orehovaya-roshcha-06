@@ -167,8 +167,16 @@ header{padding-block:15px}.wood.crest{width:clamp(115px,13vw,185px)}
 .logo .name{width:148px}.logo .wood{width:59px}@media(max-width:1200px){.logo .name{width:123px}.logo .wood{width:50px}}@media(max-width:620px){.logo .name{width:min(30vw,135px)}.logo .wood{width:min(12vw,54px)}}@media(max-width:355px){.logo .name{width:27vw}}
 
 #stage{background:#14231d url("media/pines.jpg") center/cover no-repeat}
-#stage #bg{object-position:center}
-#stage:after{background:linear-gradient(90deg,#08100ed1,#10181232 55%,#0a0f0d80),linear-gradient(#050c0cbf,transparent 38%,#080d0918 70%,#060805bf)}
+
+#stage #bg{position:absolute;inset:0 auto 0 0;width:136%;height:100%;object-position:72% 54%;will-change:transform;animation:pinePan 16s cubic-bezier(.36,0,.64,1) infinite alternate paused;animation-delay:-4s}
+@keyframes pinePan{from{transform:translate3d(-26.4%,0,0)}to{transform:translate3d(0,0,0)}}
+@media(max-aspect-ratio:1/1){
+ #stage #bg{width:172%;object-position:68% center;animation-name:pinePanMobile;animation-duration:18s}
+ @keyframes pinePanMobile{from{transform:translate3d(-41.8%,0,0)}to{transform:translate3d(0,0,0)}}
+}
+#stage.moving #bg{animation-play-state:running}
+
+#stage:after{background:linear-gradient(90deg,#08100ea8,#10181245 55%,#0a0f0d85),linear-gradient(#050c0cbf,transparent 38%,#080d0918 70%,#060805bf)}
 article{text-shadow:0 2px 9px #080501}
 @media(max-width:950px){#stage:after{background:linear-gradient(90deg,#080e0bc7,#0b100f45),linear-gradient(#0b100fa1,transparent 48%,#080c0a99)}}
 
@@ -233,7 +241,7 @@ nav.insertAdjacentHTML('beforeend','<button onclick="openGallery()">Галере
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))nav.classList.remove('open')})
 let index=-1,current=1
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-function updateMotion(){motion.textContent=bg.paused?'▶':'Ⅱ';motion.setAttribute('aria-label',bg.paused?'Включить видео и движение фото':'Приостановить фон')}
+function updateMotion(){document.getElementById("stage").classList.toggle("moving",!bg.paused);motion.textContent=bg.paused?'▶':'Ⅱ';motion.setAttribute('aria-label',bg.paused?'Включить видео и движение фото':'Приостановить фон')}
 bg.defaultPlaybackRate=bg.playbackRate=1;bg.onplay=bg.onpause=updateMotion
 if(reduced.matches){bg.autoplay=false;bg.pause()}
 let manuallyPaused=reduced.matches
@@ -389,4 +397,5 @@ request.onsubmit=e=>{
 }
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);copy.textContent='Скопировано'}catch{msg.select();copy.textContent=document.execCommand('copy')?'Скопировано':'Выделите и скопируйте текст'}}
 </script></html>
+
 
