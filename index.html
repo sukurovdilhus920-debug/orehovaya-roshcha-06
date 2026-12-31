@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ореховая роща 06 — аренда бани с бассейном</title><link rel="icon" href="walnut.png">
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Баня Дача 06 — аренда бани с бассейном</title><link rel="icon" href="walnut.png">
 <style>
 *{box-sizing:border-box}html{background:#171510;color:#fffaf0;scroll-behavior:auto;--p:5vw}body,h1,h2,p{margin:0}body,button,input{font:15px Arial,sans-serif}button,a{color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;padding:0;transition:.3s}button:hover,a:hover{color:#edc598}button:active{transform:scale(.97)}
 header,nav,.logo,.watch,footer,.row{display:flex;align-items:center}header,footer{position:fixed;left:var(--p);right:var(--p);justify-content:space-between;z-index:3}header{top:0;padding:24px 0;border-bottom:1px solid #fff4}nav{gap:3vw}nav a{padding:10px 0;border-bottom:1px solid transparent}nav a.on{border-color:#f1ca98}.logo{gap:10px;font:22px Georgia;line-height:1}.logo small{display:block;font:10px Arial;letter-spacing:4px;margin-top:6px}.logo svg{width:46px;color:#edcc9d}.solid{background:#f7ecdb;color:#241e16;padding:16px 25px;border-radius:2px}.solid:hover{background:#e5c394;color:#171510}.menu{display:none}
@@ -183,7 +183,7 @@ article{text-shadow:0 2px 9px #080501}
 </style>
 <!-- Background: Alex Moliski / Pexels https://www.pexels.com/video/aerial-view-of-misty-pine-forest-mountains-28903385/ -->
 <div id="stage"><video id="bg" autoplay muted playsinline loop poster="media/pines.jpg" preload="auto" aria-hidden="true"><source src="media/pines.mp4" type="video/mp4"><source src="media/pines.webm" type="video/webm"></video></div>
-<header><a href="#home" class="logo"><span class="wood"><img src="walnut.png" alt=""></span><img class="name" src="name.svg" alt="Ореховая роща 06"></a>
+<header><a href="#home" class="logo"><span class="wood"><img src="walnut.png" alt=""></span><img class="name" src="name.svg?v=dacha06" alt="Баня Дача 06"></a>
 <nav id="nav"></nav><button class="solid" onclick="openBooking()">Забронировать</button><button class="menu" aria-label="Меню" onclick="nav.classList.toggle('open')">☰</button></header>
 <main id="pages"></main>
 <footer><div class="row"><button class="circle" aria-label="Назад" onclick="move(-1)">←</button><button class="circle" aria-label="Вперёд" onclick="move(1)">→</button><button id="motion" class="circle" aria-label="Приостановить видео и движение фото">Ⅱ</button><div class="row count"><b id="num"></b><div class="line"><i id="progress"></i></div><small>/ 07</small></div></div><button class="scroll" onclick="move(1)" id="hint"></button><button class="row next" onclick="move(1)"><div><small id="upcoming"></small><span id="titleNext"></span></div><img id="preview" alt=""></button></footer>
@@ -200,7 +200,7 @@ article{text-shadow:0 2px 9px #080501}
 <div id="result" hidden><textarea readonly id="msg" aria-label="Текст заявки"></textarea><div id="sendLinks"></div><button class="solid" id="copy">Скопировать заявку</button><p>Отправьте сообщение в WhatsApp. Бронь действует после подтверждения администратором.</p></div></dialog>
 <script>
 const data=[
-['home','Главная',13,'Аренда бани с бассейном','Ореховая<br>роща <span>06</span>',''],
+['home','Главная',13,'Аренда бани с бассейном','Баня<br>Дача <span>06</span>',''],
 ['bath','Баня',9,'01 / Парная','Баня','Деревянные полки, горячие камни и комната отдыха с большим столом.'],
 ['water','Бассейн',4,'02 / Под открытым небом','Бассейн','Из парной — в воду. Рядом с бассейном можно отдохнуть под навесом.'],
 ['deck','Веранда',6,'03 / За общим столом','Веранда','Собирайтесь за чаем на деревянной веранде между заходами в парную.'],
@@ -214,7 +214,7 @@ nav.insertAdjacentHTML('beforeend','<a href="#'+id+'">'+name+'</a>')
 
 
 if(id==='contacts'){
-pages.insertAdjacentHTML('beforeend','<section id="contacts"><article><div class="label">06 / Ореховая роща</div><h2>Контакты</h2><p>Выберите дату, время и число гостей. Отправьте готовую заявку в WhatsApp или позвоните администратору.</p><div class="actions"><button class="solid" onclick="openBooking()">Выбрать дату</button><button onclick="prices.scrollIntoView()">Цены ↗</button></div></article><div class="info"><span class="wood crest"><img src="walnut.png" alt="Герб Ореховой рощи 06"></span><h3>Как нас найти</h3><p id="addressText"></p><div id="mapLink"></div><div id="contactLinks"></div><p id="noDetails">Телефон и ссылки на мессенджеры пока не указаны. Заявку можно скопировать после выбора даты.</p><p>Дневной заезд с 11:00 до 18:00</p><p>Вечерняя аренда с 18:00 до 02:00</p></div></section>')
+pages.insertAdjacentHTML('beforeend','<section id="contacts"><article><div class="label">06 / Баня Дача</div><h2>Контакты</h2><p>Выберите дату, время и число гостей. Отправьте готовую заявку в WhatsApp или позвоните администратору.</p><div class="actions"><button class="solid" onclick="openBooking()">Выбрать дату</button><button onclick="prices.scrollIntoView()">Цены ↗</button></div></article><div class="info"><span class="wood crest"><img src="walnut.png" alt="Герб «Баня Дача 06»"></span><h3>Как нас найти</h3><p id="addressText"></p><div id="mapLink"></div><div id="contactLinks"></div><p id="noDetails">Телефон и ссылки на мессенджеры пока не указаны. Заявку можно скопировать после выбора даты.</p><p>Дневной заезд с 11:00 до 18:00</p><p>Вечерняя аренда с 18:00 до 02:00</p></div></section>')
 return
 }
 if(id==='prices'){
@@ -391,11 +391,12 @@ request.onsubmit=e=>{
  if(!selected||selected<todayDate())return
  let date=new Date(selected)
  if(+arrival.value>=24)date.setDate(date.getDate()+1)
- msg.value='Здравствуйте! Можно забронировать баню «Ореховая роща 06» на '+date.toLocaleDateString('ru')+' с '+clockHour(arrival.value)+' до '+clockHour(finish.value)+'? Гостей — '+guests.value+'. Подтвердите, пожалуйста, время и стоимость.'
+ msg.value='Здравствуйте! Можно забронировать «Баня Дача 06» на '+date.toLocaleDateString('ru')+' с '+clockHour(arrival.value)+' до '+clockHour(finish.value)+'? Гостей — '+guests.value+'. Подтвердите, пожалуйста, время и стоимость.'
  channels(sendLinks,msg.value)
  copy.textContent='Скопировать заявку';result.hidden=false;result.scrollIntoView({block:'nearest'})
 }
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(msg.value);copy.textContent='Скопировано'}catch{msg.select();copy.textContent=document.execCommand('copy')?'Скопировано':'Выделите и скопируйте текст'}}
 </script></html>
+
 
 
